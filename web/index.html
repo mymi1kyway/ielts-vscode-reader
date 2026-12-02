@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<title>Visual Studio Code</title>
+<link rel="stylesheet" href="css/vscode.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body data-mode="reading" data-theme="dark+" data-lang="en">
+
+<!-- ==================== 模式一：VS Code（阅读） ==================== -->
+<div id="mode-reading" class="mode">
+  <div id="prep-layer">
+    <div class="prep-box">
+      <div class="prep-spin"></div>
+      <div class="prep-title">正在准备词库…</div>
+      <div class="prep-sub">首次启动需要导入种子数据，可能需要十几秒</div>
+    </div>
+  </div>
+  <header id="vsc-titlebar" class="drag-region pywebview-drag-region">
+    <div class="tb-left">
+      <svg class="tb-logo" viewBox="0 0 24 24" width="16" height="16"><path fill="#0098ff" d="M17.2 2.3 9.7 10.4 5.1 6.9 3 7.9v8.2l2.1 1 4.6-3.5 7.5 8.1 4.3-1.9V4.2l-4.3-1.9zM6.4 13.6V10.4l2.4 1.6-2.4 1.6zm10.8-1.1L11.9 8.6l1.6-1.6 5.3 4.2v2.2l-1.6-1z"/></svg>
+      <nav class="menubar">
+        <span class="menu" data-menu="file">File</span>
+        <span class="menu" data-menu="edit">Edit</span>
+        <span class="menu" data-menu="view">View</span>
+        <span class="menu" data-menu="go">Go</span>
+        <span class="menu" data-menu="run">Run</span>
+        <span class="menu" data-menu="help">Help</span>
+      </nav>
+    </div>
+    <div class="tb-center">
+      <span class="nav-arrow" id="nav-back">&#8249;</span>
+      <span class="nav-arrow" id="nav-fwd">&#8250;</span>
+      <span id="tb-title">article.md — stealth-prep</span>
+    </div>
+    <div class="tb-right">
+      <span class="tb-layout" title="Customize Layout">&#9636;</span>
+      <button class="win-btn" data-action="minimize" title="Minimize"><span>&#9210;</span></button>
+      <button class="win-btn" data-action="toggle-maximize" title="Maximize"><span>&#9633;</span></button>
+      <button class="win-btn win-close" data-action="close" title="Close"><span>&#10005;</span></button>
+    </div>
+  </header>
+
+  <div class="workbench">
+    <nav class="activitybar">
+      <button class="act-btn active" data-view="explorer" title="Explorer (Ctrl+Shift+E)">
+        <svg viewBox="0 0 24 24" width="22" height="22"><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4.5 3.5h8l4 4v13h-12z"/><path d="M12.5 3.5v4h4"/><path d="M8 12h7M8 15h7M8 18h4"/></g></svg>
+      </button>
+      <button class="act-btn" data-view="search" title="Search (Ctrl+Shift+F)">
+        <svg viewBox="0 0 24 24" width="22" height="22"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="10.5" cy="10.5" r="5.5"/><path d="M14.8 14.8 20 20"/></g></svg>
+      </button>
+      <button class="act-btn" data-view="scm" title="Source Control (Ctrl+Shift+G)">
+        <svg viewBox="0 0 24 24" width="22" height="22"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="8" r="2.2"/><path d="M6 8.2v7.6M18 10.2c0 3-2.5 4.5-7 4.5"/></g></svg>
+      </button>
+      <button class="act-btn" data-view="debug" title="Run and Debug (Ctrl+Shift+D)">
+        <svg viewBox="0 0 24 24" width="22" height="22"><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 5.5 19 12 8 18.5z"/></g></svg>
+      </button>
+      <button class="act-btn" data-view="extensions" title="Extensions (Ctrl+Shift+X)">
+        <svg viewBox="0 0 24 24" width="22" height="22"><g fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></g></svg>
+      </button>
+      <div class="act-spacer"></div>
+      <button class="act-btn" data-view="settings" title="Manage">
+        <svg viewBox="0 0 24 24" width="22" height="22"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></g></svg>
+      </button>
+    </nav>
+
+    <aside class="sidebar">
+      <div class="sidebar-title">EXPLORER</div>
+      <div class="sidebar-scroll">
+        <div class="tree-section">
+          <div class="tree-root">&#9662; STEALTH-PREP</div>
+          <div class="tree-group" id="tree-en"></div>
+          <div class="tree-group" id="tree-tests"></div>
+        </div>
+        <div class="tree-section collapsed">
+          <div class="tree-root">&#9656; OUTLINE</div>
+        </div>
+        <div class="tree-section collapsed">
+          <div class="tree-root">&#9656; TIMELINE</div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="editor-main">
+      <div class="tabs-row" id="editor-tabs"></div>
+      <div class="breadcrumbs" id="breadcrumbs"></div>
+      <div class="editor-scroll" id="reader" tabindex="0"></div>
+      <div class="editor-scroll" id="get-started" hidden>
+        <div class="gs-doc">
+          <div class="gs-banner">GETTING-STARTED.md — Markdown 预览（只读）</div>
+          <h1>Getting Started</h1>
+          <p class="gs-sub">stealth-prep · 三步开始你的雅思词汇积累</p>
+
+          <div class="gs-step">
+            <div class="gs-num">1</div>
+            <div class="gs-body">
+              <h2>阅读时选中生词</h2>
+              <p>在文章里用鼠标<b>选中任意单词</b>，会弹出标注气泡：</p>
+              <div class="gs-demo">
+                <span class="gs-chip gs-chip-ann">&#9998; 标注 <b>word</b></span>
+                <span class="gs-chip gs-chip-blue"></span>
+                <span class="gs-chip gs-chip-yellow"></span>
+                <span class="gs-chip gs-chip-green"></span>
+                <span class="gs-chip gs-chip-cmt">&#8725;&#8725; 注释</span>
+              </div>
+              <p class="gs-hint">「标注」加入生词本并标红；色条是荧光划线；「// 注释」在段落尾写笔记（也可按 <kbd>Ctrl</kbd>+<kbd>/</kbd>）。</p>
+            </div>
+          </div>
+
+          <div class="gs-step">
+            <div class="gs-num">2</div>
+            <div class="gs-body">
+              <h2>标注的词去了哪</h2>
+              <p>所有标注自动进入<b>复习队列</b>，右侧会出现批注框，选中划线可直接写笔记。</p>
+              <div class="gs-demo">
+                <span class="gs-chip gs-chip-box">&#128221; 笔记框（右侧栏）</span>
+                <span class="gs-chip gs-chip-panel">NOTES 面板统一管理</span>
+              </div>
+              <p class="gs-hint">划错了？再点一次同色色条即可撤销；按 <kbd>Ctrl</kbd>+<kbd>Z</kbd> 可撤销最近一次划线。</p>
+            </div>
+          </div>
+
+          <div class="gs-step">
+            <div class="gs-num">3</div>
+            <div class="gs-body">
+              <h2>开始复习（Jupyter 伪装）</h2>
+              <p>点击左侧 <b>vocab.ipynb</b> 进入闪卡复习：空格翻面，数字评分。</p>
+              <div class="gs-demo">
+                <kbd>1</kbd><span class="gs-kbd-label">记住</span>
+                <kbd>2</kbd><span class="gs-kbd-label">模糊</span>
+                <kbd>3</kbd><span class="gs-kbd-label">忘记</span>
+              </div>
+              <p class="gs-hint">按算法自动排期：记住的词越隔越久，忘记的当天再来。</p>
+            </div>
+          </div>
+
+          <div class="gs-step gs-boss">
+            <div class="gs-num">&#128274;</div>
+            <div class="gs-body">
+              <h2>老板键</h2>
+              <p><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd> 一键切换到代码伪装屏，<kbd>Esc</kbd> 返回。</p>
+            </div>
+          </div>
+
+          <div class="gs-actions">
+            <button class="gs-btn gs-primary" id="gs-start">开始阅读 &#8594;</button>
+            <button class="gs-btn" id="gs-skip">跳过引导</button>
+          </div>
+          <p class="gs-foot">* 本页仅首次启动显示，随时可从 Help &#8594; Welcome 再次打开。</p>
+        </div>
+      </div>
+      <section class="panel" id="panel">
+        <div class="panel-tabs">
+          <span class="panel-tab active" data-panel="problems">PROBLEMS <em id="problems-count">0</em></span>
+          <span class="panel-tab" data-panel="notes">NOTES <em id="notes-count">0</em></span>
+          <span class="panel-tab" data-panel="output">OUTPUT</span>
+          <span class="panel-tab" data-panel="terminal">TERMINAL</span>
+          <span class="panel-tab" data-panel="debug">DEBUG CONSOLE</span>
+          <span class="panel-actions"><span class="panel-go-review" id="panel-go-review" title="切换到闪卡复习">&#128218; 去复习 &#8594;</span><span title="Actions">&#8943;</span><span title="Close Panel">&#10005;</span></span>
+        </div>
+        <div class="panel-body">
+          <div class="pane" id="pane-problems">
+            <div class="problems-filter">
+              <input id="problems-filter" placeholder="Filter (e.g. text, !!warning, *.md)" spellcheck="false">
+            </div>
+            <div class="problems-list" id="problems-list"></div>
+          </div>
+          <div class="pane" id="pane-notes" hidden>
+            <div class="notes-list" id="notes-list"></div>
+          </div>
+          <div class="pane" id="pane-output" hidden><div class="pane-empty">No output has been received.</div></div>
+          <div class="pane" id="pane-terminal" hidden><div class="term-line">C:\Users\dev\stealth-prep&gt; <span class="term-cursor">&#9608;</span></div></div>
+          <div class="pane" id="pane-debug" hidden><div class="pane-empty">Debug console is empty.</div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="statusbar">
+    <span class="sb-item sb-remote" title="Connected to remote"><i class="dot"></i>SSH: prep-box</span>
+    <span class="sb-item" id="sb-branch" title="Git Branch">&#9086; main*</span>
+    <span class="sb-item sb-problems" id="sb-problems" title="Problems — click to open panel">
+      <span class="sb-err">&#10005;</span> <b id="sb-err-count">0</b>
+      <span class="sb-warn">&#9888;</span> <b id="sb-warn-count">0</b>
+    </span>
+    <span class="sb-item sb-due" id="sb-due" title="Spaced Review — click to start review">&#128218; 待复习 <b id="sb-due-count">0</b></span>
+    <span class="sb-item sb-demo" id="sb-demo" title="演示模式：数据存浏览器，点击重置为初始演示库" hidden>&#9881; DEMO · 数据不保存 · 点此重置</span>
+    <span class="sb-flex"></span>
+    <span class="sb-item" id="sb-sync" title="Synchronize Changes">&#8635; 0&darr; 0&uarr;</span>
+    <span class="sb-item" id="sb-cursor">Ln 1, Col 1</span>
+    <span class="sb-item">Spaces: 2</span>
+    <span class="sb-item">UTF-8</span>
+    <span class="sb-item">Markdown</span>
+  </footer>
+</div>
+
+<!-- ==================== 模式二：Jupyter Notebook（闪卡） ==================== -->
+<div id="mode-flashcards" class="mode" hidden>
+  <header id="jp-titlebar" class="drag-region pywebview-drag-region">
+    <div class="jp-logo">
+      <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="9" fill="none" stroke="#f37726" stroke-width="2"/><circle cx="12" cy="7.5" r="2.6" fill="#f37726"/><circle cx="12" cy="16.5" r="2.6" fill="none" stroke="#f37726" stroke-width="2"/></svg>
+      <span>Jupyter</span>
+    </div>
+    <div class="jp-title" id="jp-title">vocab.ipynb - JupyterLab</div>
+    <div class="tb-right">
+      <button class="win-btn" data-action="minimize" title="Minimize"><span>&#9210;</span></button>
+      <button class="win-btn" data-action="toggle-maximize" title="Maximize"><span>&#9633;</span></button>
+      <button class="win-btn win-close" data-action="close" title="Close"><span>&#10005;</span></button>
+    </div>
+  </header>
+
+  <nav class="jp-menubar">
+    <span class="menu" data-menu="jp-file">File</span>
+    <span class="menu" data-menu="jp-edit">Edit</span>
+    <span class="menu" data-menu="jp-view">View</span>
+    <span class="menu" data-menu="jp-run">Run</span>
+    <span class="menu" data-menu="jp-kernel">Kernel</span>
+    <span class="menu" data-menu="jp-git">Git</span>
+    <span class="menu" data-menu="jp-help">Help</span>
+  </nav>
+
+  <div class="jp-toolbar">
+    <button class="jp-btn" id="jp-save" title="Save Notebook (Ctrl+S)">
+      <svg viewBox="0 0 24 24" width="15" height="15"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 3.5h11l3 3v14H5z"/><rect x="8.5" y="3.5" width="7" height="5"/><rect x="8.5" y="13" width="7" height="7.5"/></g></svg>
+    </button>
+    <button class="jp-btn" id="jp-add" title="Insert Cell Below (B)">+</button>
+    <button class="jp-btn" id="jp-cut" title="Cut Cell">
+      <svg viewBox="0 0 24 24" width="15" height="15"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="18" r="2.5"/><circle cx="7" cy="6" r="2.5"/><path d="M8.8 7.8 19 18M8.8 16.2 19 6"/></g></svg>
+    </button>
+    <button class="jp-btn" id="jp-copy" title="Copy Cell">
+      <svg viewBox="0 0 24 24" width="15" height="15"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="8.5" y="3.5" width="11" height="14" rx="1"/><path d="M15.5 20.5h-10v-14"/></g></svg>
+    </button>
+    <button class="jp-btn" id="jp-paste" title="Paste Cell Below">
+      <svg viewBox="0 0 24 24" width="15" height="15"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="4" width="12" height="16" rx="1"/><rect x="9.5" y="2.5" width="5" height="3.5" rx="1"/><path d="M9 10h6M9 13h6M9 16h4"/></g></svg>
+    </button>
+    <span class="jp-sep"></span>
+    <button class="jp-btn jp-run-btn" id="jp-run" title="Run Cell (Space)">&#9654;</button>
+    <button class="jp-btn" id="jp-stop" title="Interrupt Kernel">&#9632;</button>
+    <span class="jp-sep"></span>
+    <button class="jp-btn" id="jp-restart" title="Restart Kernel">
+      <svg viewBox="0 0 24 24" width="15" height="15"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 12a7 7 0 1 1-2.2-5.1"/><path d="M19 3.5v4h-4"/></g></svg>
+    </button>
+    <button class="jp-btn" id="jp-restart-run" title="Restart Kernel and Run All Cells">&#8635;&#9654;</button>
+    <span class="jp-sep"></span>
+    <button class="jp-btn jp-btn-text" id="jp-back-article" title="回到当前文章（保持滚动位置）">&#128214; 回到文章</button>
+    <span class="jp-sep"></span>
+    <select class="jp-select" id="jp-celltype" title="Cell Type">
+      <option>Code</option><option>Markdown</option><option>Raw</option>
+    </select>
+    <span class="jp-kernel" id="jp-kernel-ind"><i class="dot"></i>Python 3 (ipykernel)</span>
+  </div>
+
+  <div class="jp-main">
+    <div class="jp-tabs">
+      <span class="jp-tab active" id="jp-tab-notebook">vocab.ipynb <i class="jp-dirty">&#8226;</i></span>
+      <span class="jp-tab" id="jp-tab-article" hidden>reading.md</span>
+    </div>
+    <div class="jp-notebook" id="notebook"></div>
+  </div>
+</div>
+
+<!-- ==================== 老板屏：普通代码文件 ==================== -->
+<div id="boss-screen" hidden>
+  <header id="boss-titlebar" class="drag-region pywebview-drag-region">
+    <div class="tb-left">
+      <svg class="tb-logo" viewBox="0 0 24 24" width="16" height="16"><path fill="#0098ff" d="M17.2 2.3 9.7 10.4 5.1 6.9 3 7.9v8.2l2.1 1 4.6-3.5 7.5 8.1 4.3-1.9V4.2l-4.3-1.9zM6.4 13.6V10.4l2.4 1.6-2.4 1.6zm10.8-1.1L11.9 8.6l1.6-1.6 5.3 4.2v2.2l-1.6-1z"/></svg>
+      <nav class="menubar"><span class="menu">File</span><span class="menu">Edit</span><span class="menu">View</span><span class="menu">Run</span><span class="menu">Help</span></nav>
+    </div>
+    <div class="tb-center"><span id="boss-title">helpers.py — api-service</span></div>
+    <div class="tb-right">
+      <button class="win-btn" data-action="minimize" title="Minimize"><span>&#9210;</span></button>
+      <button class="win-btn" data-action="toggle-maximize" title="Maximize"><span>&#9633;</span></button>
+      <button class="win-btn win-close" data-action="close" title="Close"><span>&#10005;</span></button>
+    </div>
+  </header>
+  <div class="boss-tabs"><span class="boss-tab active">helpers.py</span><span class="boss-tab">config.yaml</span></div>
+  <div class="boss-code" id="boss-code"></div>
+</div>
+
+<!-- ==================== 浮层 ==================== -->
+<div id="dropdown" hidden></div>
+<div id="hover-card" hidden></div>
+<input id="import-file-input" type="file" accept=".md,.txt,.markdown,text/markdown,text/plain" hidden>
+<div id="annotate-pop" hidden>
+  <button id="annotate-btn"><span class="ap-icon">&#9998;</span> 标注 <b id="annotate-word"></b></button>
+  <span class="ap-sep"></span>
+  <span class="ap-hl">
+    <button class="ap-color" data-color="yellow" title="黄色荧光"></button>
+    <button class="ap-color" data-color="blue" title="蓝色荧光"></button>
+    <button class="ap-color" data-color="green" title="绿色荧光"></button>
+    <button id="hl-note-btn" title="划线，然后在右侧批注框直接写笔记">&#128221;</button>
+  </span>
+  <span class="ap-sep"></span>
+  <button id="comment-btn" class="ap-comment" title="段尾 // 注释 (Ctrl+/)"><span class="ic-slash">//</span> 注释</button>
+  <span class="ap-sep"></span>
+  <button id="ai-btn" class="ap-ai" title="AI 解释选中文本（Ollama 本地模型）">&#10024; AI</button>
+</div>
+<div id="ai-card" hidden></div>
+<div id="input-modal" hidden>
+  <div class="im-mask"></div>
+  <div class="im-box">
+    <div class="im-title" id="im-title">输入文件路径</div>
+    <input id="im-input" spellcheck="false" autocomplete="off" placeholder="">
+    <div class="im-hint" id="im-hint"></div>
+    <div class="im-actions">
+      <button class="hc-btn" id="im-ok">确定</button>
+      <button class="hc-btn ghost" id="im-cancel">取消</button>
+    </div>
+  </div>
+</div>
+<div id="palette" hidden>
+  <div class="palette-box">
+    <div class="palette-input-row"><span class="palette-caret">&#8250;</span><input id="palette-input" placeholder="Type the name of a command or file..." spellcheck="false" autocomplete="off"></div>
+    <ul id="palette-list"></ul>
+  </div>
+</div>
+<div id="toast" hidden></div>
+
+<script src="js/api.js"></script>
+<script src="js/mock-data.js"></script>
+<script src="js/reading.js"></script>
+<script src="js/flashcards.js"></script>
+<script src="js/main.js"></script>
+<!-- ==================== 已关闭遮罩（浏览器/file:// 模式下“关闭”按钮的兜底交互） ==================== -->
+<div id="app-closed" hidden>
+  <div class="ac-box">
+    <svg viewBox="0 0 24 24" width="44" height="44"><path fill="#0098ff" d="M17.2 2.3 9.7 10.4 5.1 6.9 3 7.9v8.2l2.1 1 4.6-3.5 7.5 8.1 4.3-1.9V4.2l-4.3-1.9zM6.4 13.6V10.4l2.4 1.6-2.4 1.6zm10.8-1.1L11.9 8.6l1.6-1.6 5.3 4.2v2.2l-1.6-1z"/></svg>
+    <div class="ac-title">Visual Studio Code</div>
+    <div class="ac-sub">应用已关闭</div>
+    <button id="ac-reopen" class="ac-btn">重新打开</button>
+    <div class="ac-hint">（浏览器环境下窗口无法被脚本强制关闭，这里以遮罩模拟“已退出”。）</div>
+  </div>
+</div>
+
+</body>
+</html>

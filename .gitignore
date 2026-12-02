@@ -1,0 +1,11 @@
+# 用户数据与运行产物（不入库）
+data/
+__pycache__/
+*.pyc
+screenshots/
+smoke_out.txt
+unit_out.txt
+check_out.txt
+debug_*.py
+debug_*.txt
+window.log
